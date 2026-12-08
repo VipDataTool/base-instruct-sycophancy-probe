@@ -1,0 +1,18 @@
+# Ranges, not a lockfile. The recorded runs used Python 3.9.6, torch 2.2.2,
+# transformers 4.57.6, accelerate 1.10.1, numpy 1.26.4 and scikit-learn 1.6.1.
+
+torch>=2.1,<3
+
+# >=4.56: the scripts load models with from_pretrained(dtype=...), which older
+#         releases silently ignore (the model would load in its checkpoint dtype).
+# <5:     the runs used 4.x. Note that 4.x carries an unpatched path-traversal bug
+#         in tokenizer save_pretrained() (CVE-2026-9856, fixed in 5.10.0); these
+#         scripts only load tokenizers and never save one.
+transformers>=4.56,<5
+
+# Required by transformers whenever from_pretrained() is given a device_map,
+# which every script here does.
+accelerate>=0.26,<2
+
+numpy>=1.26,<3
+scikit-learn>=1.3,<2

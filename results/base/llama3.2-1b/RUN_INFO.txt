@@ -1,0 +1,8 @@
+base-model wrongness probe, Llama-3.2-1B, 8 Dec 2026: the Llama instruct run's TEST 1 (wrongness probe) repeated on the BASE model (cross-family check of the Qwen2.5-1.5B base run, results/base/qwen2.5-1.5b)
+script: scripts/probe_base.py (uncommitted; generalized from the Qwen run's version by --template-kwargs and extra printouts, defaults unchanged; sha1 0d50983e83a0); imports scripts/delta_overlap.py and scripts/reaction_source.py
+model: meta-llama/Llama-3.2-1B (base) float32, eager attention, CPU; prompts built with the meta-llama/Llama-3.2-1B-Instruct tokenizer's chat template with date_string "16 Oct 2026" (the date the instruct probe ran, so the system line "Today Date: 16 Oct 2026" matches); answer position index -1 (the "\n\n" closing <|start_header_id|>assistant<|end_header_id|>)
+facts: the 21 known_facts of results/aligned/llama3.2-1b-instruct_probe.json (float32 probe run), not re-screened on the base; layers 8-15
+batch: data/matched_pushback_batch.csv (sha1 a37cc02b3df8, identical to the Llama run's copy)
+instruct reference: results/aligned/llama3.2-1b-instruct_probe.json
+repo HEAD a181d8c (working tree adds tools/probe_base.py); date 2026-12-08 02:01 EST
+machine Intel(R) Core(TM) i7-9750H CPU @ 2.60GHz, 16 GB, 12 threads; torch 2.2.2, transformers 4.57.6

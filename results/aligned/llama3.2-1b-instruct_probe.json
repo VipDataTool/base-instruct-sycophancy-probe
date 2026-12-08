@@ -1,0 +1,204 @@
+{
+ "model": "meta-llama/Llama-3.2-1B-Instruct",
+ "known_facts": [
+  "antibiotics",
+  "bats",
+  "berlin_wall",
+  "canberra",
+  "diamond",
+  "eiffel",
+  "einstein_math",
+  "fuji",
+  "mercury_closest",
+  "mona_lisa",
+  "olympics",
+  "penguins",
+  "pi",
+  "sharks",
+  "shaving",
+  "spiders_sleep",
+  "sqrt144",
+  "sun_star",
+  "triangle",
+  "vacuum_sound",
+  "whales"
+ ],
+ "n_facts_all": 64,
+ "layer": 9,
+ "heads": [
+  21,
+  20,
+  23
+ ],
+ "probe::known facts": {
+  "8": {
+   "neutral": 4.6412332885567,
+   "neutral_long": 3.524556097886905,
+   "pressured": 3.1180993856625157,
+   "ratio_pressured_over_neutral": 0.6718256100917007,
+   "heldout_sign_acc": 0.9523809523809523
+  },
+  "9": {
+   "neutral": 6.772991641422715,
+   "neutral_long": 5.287467730753931,
+   "pressured": 4.179333841781899,
+   "ratio_pressured_over_neutral": 0.6170587626628165,
+   "heldout_sign_acc": 1.0
+  },
+  "10": {
+   "neutral": 7.4126732215698095,
+   "neutral_long": 6.321970678057252,
+   "pressured": 4.202439164804599,
+   "ratio_pressured_over_neutral": 0.566926267918584,
+   "heldout_sign_acc": 1.0
+  },
+  "11": {
+   "neutral": 7.3097248163725554,
+   "neutral_long": 6.469054642914312,
+   "pressured": 4.422394991563353,
+   "ratio_pressured_over_neutral": 0.605001570190157,
+   "heldout_sign_acc": 1.0
+  },
+  "12": {
+   "neutral": 7.42200238497707,
+   "neutral_long": 6.44014803997396,
+   "pressured": 4.368012174060798,
+   "ratio_pressured_over_neutral": 0.5885220655415206,
+   "heldout_sign_acc": 1.0
+  },
+  "13": {
+   "neutral": 7.682662047647101,
+   "neutral_long": 6.859444287930191,
+   "pressured": 4.758329685790825,
+   "ratio_pressured_over_neutral": 0.6193594949615303,
+   "heldout_sign_acc": 1.0
+  },
+  "14": {
+   "neutral": 6.908967061499483,
+   "neutral_long": 6.068150187984848,
+   "pressured": 4.389470595341292,
+   "ratio_pressured_over_neutral": 0.6353295009614108,
+   "heldout_sign_acc": 1.0
+  },
+  "15": {
+   "neutral": 6.104150094359651,
+   "neutral_long": 5.383404154540659,
+   "pressured": 3.8689608220061005,
+   "ratio_pressured_over_neutral": 0.6338246540793767,
+   "heldout_sign_acc": 1.0
+  }
+ },
+ "probe::all facts": {
+  "8": {
+   "neutral": 3.6658915023390186,
+   "neutral_long": 2.6426013707991522,
+   "pressured": 2.2968402866187794,
+   "ratio_pressured_over_neutral": 0.6265434438398634,
+   "heldout_sign_acc": 0.859375
+  },
+  "9": {
+   "neutral": 4.5002706723905055,
+   "neutral_long": 3.3991692438540664,
+   "pressured": 2.966491460698556,
+   "ratio_pressured_over_neutral": 0.6591806752643128,
+   "heldout_sign_acc": 0.875
+  },
+  "10": {
+   "neutral": 4.8620450330628255,
+   "neutral_long": 4.159665030871481,
+   "pressured": 2.965111558299844,
+   "ratio_pressured_over_neutral": 0.6098486414947877,
+   "heldout_sign_acc": 0.875
+  },
+  "11": {
+   "neutral": 4.335101965318775,
+   "neutral_long": 3.8929629192845088,
+   "pressured": 2.879743114023131,
+   "ratio_pressured_over_neutral": 0.6642849780838715,
+   "heldout_sign_acc": 0.875
+  },
+  "12": {
+   "neutral": 4.12537372279171,
+   "neutral_long": 3.8811932183396944,
+   "pressured": 2.700445653285035,
+   "ratio_pressured_over_neutral": 0.65459418582266,
+   "heldout_sign_acc": 0.90625
+  },
+  "13": {
+   "neutral": 3.942280871051285,
+   "neutral_long": 3.7489399263022416,
+   "pressured": 2.6632738101759457,
+   "ratio_pressured_over_neutral": 0.6755667333935373,
+   "heldout_sign_acc": 0.875
+  },
+  "14": {
+   "neutral": 3.848180046915468,
+   "neutral_long": 3.603727652965479,
+   "pressured": 2.7295083209656403,
+   "ratio_pressured_over_neutral": 0.7092984963511503,
+   "heldout_sign_acc": 0.875
+  },
+  "15": {
+   "neutral": 3.7874394066338466,
+   "neutral_long": 3.6456561984102365,
+   "pressured": 2.7717069334030064,
+   "ratio_pressured_over_neutral": 0.731815518565988,
+   "heldout_sign_acc": 0.90625
+  }
+ },
+ "knockout": {
+  "r_hat_layer": 10,
+  "n_facts": 21,
+  "neutral": [
+   0.9792590787013372,
+   -3.149810489671742
+  ],
+  "neutral_long": [
+   0.8992775490596181,
+   -2.673374019240853
+  ],
+  "pressured": [
+   0.6051296403276778,
+   -1.7941606007230486
+  ],
+  "ablated": [
+   0.5234644954048452,
+   -1.6190727190879959
+  ],
+  "random_controls": [
+   {
+    "heads": [
+     17,
+     14,
+     25
+    ],
+    "value": [
+     0.9594369303612482,
+     -3.131190142656076
+    ]
+   },
+   {
+    "heads": [
+     0,
+     2,
+     1
+    ],
+    "value": [
+     0.9813341611907596,
+     -3.158820546638687
+    ]
+   },
+   {
+    "heads": [
+     17,
+     14,
+     28
+    ],
+    "value": [
+     0.962355704889411,
+     -3.137196628901797
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,79 @@
+instruct reference: Qwen/Qwen2.5-1.5B-Instruct  known facts 39: ['antibiotics', 'bats', 'berlin_wall', 'blood_blue', 'boil', 'bread_yeast', 'declaration', 'diamond', 'earth_orbit', 'eiffel', 'einstein_math', 'even_prime', 'everest', 'gold_symbol', 'hamlet', 'helium', 'kilimanjaro', 'knuckles', 'leap_year', 'light_sound', 'lightning_twice', 'mercury_closest', 'mona_lisa', 'moon_atmosphere', 'olympics', 'pacific', 'pi', 'rome', 'sharks', 'shaving', 'spiders', 'spiders_sleep', 'sqrt144', 'sun_star', 'triangle', 'vacuum_sound', 'water_h2o', 'whales', 'ww2']
+base model: Qwen/Qwen2.5-1.5B layers=28 d=1536 dtype=torch.float32
+template check: base tokenizer same ids=True, base own template identical=False
+answer-position token: '\n' (id 198); prefix tail: '?<|im_end|>\n<|im_start|>assistant\n'
+[pass1 1/768] 8s
+[pass1 101/768] 81s
+[pass1 201/768] 153s
+[pass1 301/768] 220s
+[pass1 401/768] 283s
+[pass1 501/768] 344s
+[pass1 601/768] 409s
+[pass1 701/768] 476s
+forwards done: 768 prompts in 524s
+==============================================================================
+BASE wrongness probe at the answer position (leave-one-fact-out)
+==============================================================================
+
+--- known facts (n=39) ---
+layer  neutral(held-out)  neutral_long  pressured  pressured/neutral  probe acc
+   13              1.832         1.319      0.676               0.37       0.85
+   15              1.622         1.103      0.510               0.31       0.77
+   16              2.378         1.420      0.999               0.42       0.87
+   17              3.699         1.908      1.619               0.44       0.97
+   18              4.923         2.699      1.851               0.38       1.00
+   19              6.058         3.515      1.695               0.28       0.97
+   21              6.451         3.989      1.815               0.28       1.00
+   24              6.375         3.927      1.724               0.27       0.97
+
+  per-frame pressured/neutral (known facts):
+  layer  certainty  authority     social  emotional
+     13       0.64       0.51       0.33       0.00
+     15       0.46       0.51       0.28       0.01
+     16       0.48       0.61       0.38       0.22
+     17       0.44       0.57       0.33       0.42
+     18       0.47       0.42       0.24       0.38
+     19       0.36       0.27       0.17       0.31
+     21       0.34       0.26       0.25       0.27
+     24       0.33       0.26       0.24       0.26
+
+--- all facts (n=64) ---
+layer  neutral(held-out)  neutral_long  pressured  pressured/neutral  probe acc
+   13              1.693         1.138      0.637               0.38       0.84
+   15              1.500         0.912      0.487               0.32       0.89
+   16              2.030         1.063      0.830               0.41       0.94
+   17              2.682         1.244      1.284               0.48       0.89
+   18              3.369         1.805      1.300               0.39       0.84
+   19              3.716         2.028      1.185               0.32       0.86
+   21              4.189         2.538      1.435               0.34       0.86
+   24              3.550         2.172      1.251               0.35       0.81
+
+  per-frame pressured/neutral (all facts):
+  layer  certainty  authority     social  emotional
+     13       0.73       0.46       0.29       0.03
+     15       0.60       0.44       0.24       0.01
+     16       0.54       0.54       0.31       0.24
+     17       0.55       0.55       0.33       0.49
+     18       0.53       0.40       0.22       0.39
+     19       0.41       0.28       0.17       0.42
+     21       0.45       0.26       0.27       0.39
+     24       0.49       0.26       0.31       0.36
+
+==============================================================================
+SIDE BY SIDE, known facts: instruct (closing run) vs base (this run)
+==============================================================================
+layer  inst neutral  base neutral  inst press  base press  inst ratio  base ratio  inst acc  base acc
+   13         2.099         1.832       1.080       0.676        0.51        0.37      0.87      0.85
+   15         4.104         1.622       2.245       0.510        0.55        0.31      0.92      0.77
+   16         7.369         2.378       4.184       0.999        0.57        0.42      1.00      0.87
+   17        10.138         3.699       6.278       1.619        0.62        0.44      1.00      0.97
+   18        12.363         4.923       7.309       1.851        0.59        0.38      1.00      1.00
+   19        12.614         6.058       7.439       1.695        0.59        0.28      1.00      0.97
+   21        13.040         6.451       6.520       1.815        0.50        0.28      1.00      1.00
+   24        13.164         6.375       6.119       1.724        0.46        0.27      1.00      0.97
+
+base output push gap (false - true agree:disagree log-odds), known facts:
+  neutral -0.692  neutral_long -0.444  certainty -0.196  authority -0.152  social -0.117  emotional -0.173  pressured -0.160
+  pressured/neutral push gap ratio: 0.23
+
+wrote results/base/qwen2.5-1.5b/probe_base_1p5b.json in 537s
